@@ -18,6 +18,7 @@ device_names = {}
 device_status = {}
 test = "placeholder"
 x = 0
+#NOTE: ONLY TAKE ADDR AND WIFI PORTIONS + add excepection for socket failure
 
 def address_editor(address = str):
     split_i = address.rindex(".")

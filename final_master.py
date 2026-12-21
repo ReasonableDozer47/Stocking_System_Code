@@ -18,17 +18,17 @@ ir = Pin(21, Pin.IN)
 devices = {}
 device_names = {}
 last_seen = {}
-
+old_names = {}
 COUNT = 1
 def old_data():
     try:
         f = open("names.json", "r+")
         uncoded = f.read()
         try:
-            global device_names
+            global old_names
             names = json.loads(uncoded)
-            device_names = names
-            print(device_names)
+            old_names = names
+            print(old_names)
         except:
             print("passed")
             pass
@@ -36,9 +36,9 @@ def old_data():
         f = open("names.json", "x")
         try:
             names = json.loads(uncoded)
-            global device_names
-            device_names = names
-            print(device_names)
+            global old_names
+            old_names = names
+            print(old_names)
         except:
             print("passed")
             pass
@@ -356,12 +356,19 @@ fetch("/delete?node="+node);
             now = time.ticks_ms()
             
             global COUNT
-            if COUNT == 20:
+            if COUNT == 30:
                 old_data()
-            elif COUNT > 21:
+                #global device_names
+                for node_id in old_names:
+                    if node_id in device_names:
+                        
+                        device_names[node_id] = old_names[node_id]
+                    else:
+                        pass
+            elif COUNT > 31:
                 update_names()
-                print("updated")
-            if COUNT < 22:
+                #print("updated")
+            if COUNT < 32:
                 COUNT += 1
 
             for node_id in devices:
